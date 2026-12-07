@@ -1,0 +1,40 @@
+{
+  "properties": {
+    "endpoint": {
+      "type": "string",
+      "title": "Endpoint",
+      "description": "Base URL of the S3-compatible storage. Default is a local MinIO (http://localhost:9000). Use https://s3.amazonaws.com for AWS S3. The host is approved when you apply this value.",
+      "default": "http://localhost:9000"
+    },
+    "region": {
+      "type": "string",
+      "title": "Region",
+      "description": "AWS region used for Signature V4. MinIO accepts any value (us-east-1 is fine).",
+      "default": "us-east-1"
+    },
+    "accessKey": {
+      "type": "string",
+      "title": "Access key",
+      "description": "Access key id for the S3 account. Leave empty for anonymous servers (the plugin will tell you if signing is required).",
+      "default": ""
+    },
+    "secretKey": {
+      "type": "string",
+      "title": "Secret key",
+      "description": "Secret access key. WARNING: because AWS Signature V4 must be computed by the plugin, the key is stored in plain text in the IDE settings (not the system keychain). Use scoped credentials and prefer global settings so it is not committed to a project.",
+      "default": ""
+    },
+    "sessionToken": {
+      "type": "string",
+      "title": "Session token",
+      "description": "Optional temporary session token, when using temporary credentials.",
+      "default": ""
+    },
+    "timeoutMs": {
+      "type": "integer",
+      "title": "Timeout (ms)",
+      "description": "How long to wait for one S3 request. Larger objects need more time.",
+      "default": 30000
+    }
+  }
+}

@@ -1,0 +1,92 @@
+id = "depishev.s3-browser"
+name = "S3 Browser"
+version = "0.1.0"
+description = "Browse S3-compatible storage (MinIO, AWS S3, …): list buckets and objects, create buckets, upload and download objects, delete with confirmation."
+authors = ["depishev"]
+license = "Apache-2.0"
+icon = "icon.svg"
+change-notes = "0.1.0 — first release: buckets, objects, create / upload / download / delete with AWS Signature V4."
+categories = ["tools"]
+engines.openidea = "^1.21"
+wasm = "dist/plugin.wasm"
+activation = ["on-view:s3", "on-command:*"]
+
+[capabilities]
+required = ["storage", "events"]
+# The S3 endpoint is reached with the host derived from the `endpoint` setting
+# (`net:setting:endpoint` for HTTPS, `net.http:setting:endpoint` for plain HTTP
+# such as MinIO). `net:localhost` covers the MinIO default on the loopback and
+# `net:s3.amazonaws.com` the AWS default. `fs.read:~` lets the plugin read a
+# file chosen for upload anywhere under the home directory.
+optional = [
+  "net:localhost",
+  "net:s3.amazonaws.com",
+  "net:setting:endpoint",
+  "net.http:setting:endpoint",
+  "fs.read:~",
+  "project.read",
+  "project.write",
+  "process:uname",
+  "process:open",
+  "process:xdg-open",
+  "process:explorer",
+]
+
+[contributes.settings]
+title = "S3 Browser"
+
+[[contributes.settings.pages]]
+id = "general"
+title = "Connection"
+schema = "settings.schema.json"
+
+[[contributes.views]]
+id = "s3"
+title = "S3 Browser"
+icon = "icon.svg"
+location = "right"
+
+[[contributes.commands]]
+id = "refresh"
+title = "S3 Browser: Refresh Buckets"
+category = "S3 Browser"
+
+[[contributes.commands]]
+id = "create-bucket"
+title = "S3 Browser: Create Bucket"
+category = "S3 Browser"
+
+[[contributes.commands]]
+id = "upload"
+title = "S3 Browser: Upload Object"
+category = "S3 Browser"
+
+[[contributes.commands]]
+id = "download"
+title = "S3 Browser: Download Object"
+category = "S3 Browser"
+
+[[contributes.commands]]
+id = "delete"
+title = "S3 Browser: Delete"
+category = "S3 Browser"
+
+[[contributes.commands]]
+id = "open-dir"
+title = "S3 Browser: Open Download Folder"
+category = "S3 Browser"
+
+[[contributes.menus]]
+menu = "viewItem.context"
+view = "s3"
+command = "upload"
+
+[[contributes.menus]]
+menu = "viewItem.context"
+view = "s3"
+command = "download"
+
+[[contributes.menus]]
+menu = "viewItem.context"
+view = "s3"
+command = "delete"
