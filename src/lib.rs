@@ -434,6 +434,15 @@ impl S3Browser {
             }
         };
         let path = format!("{dir}/{name}");
+        if host::fs::stat(&path).is_ok() {
+            let ok = host::confirm(
+                "Overwrite file?",
+                &format!("{path} already exists. Overwrite it?"),
+            )?;
+            if !ok {
+                return Ok(());
+            }
+        }
         if let Err(e) = host::fs::write_bytes(&path, &bytes) {
             host::notify(
                 NotificationLevel::Error,

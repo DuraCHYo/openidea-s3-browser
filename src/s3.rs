@@ -154,11 +154,29 @@ pub fn list_objects(cfg: &Config, bucket: &str, prefix: &str) -> Result<Listing,
 
 pub fn create_bucket(cfg: &Config, bucket: &str) -> Result<(), Error> {
     let path = format!("/{}", sigv4::uri_encode(bucket, true));
-    let resp = send(cfg, "PUT", &path, &[], &[])?;
+    // AWS requires a CreateBucketConfiguration with the LocationConstraint for
+    // any region other than us-east-1; us-east-1 (and S3-compatible servers)
+    // take an empty body.
+    let body = create_bucket_body(&cfg.region);
+    let resp = send(cfg, "PUT", &path, &[], body.as_bytes())?;
     if is_ok(&resp) {
         Ok(())
     } else {
         Err(s3_error(&resp, &format!("Create bucket {bucket}")))
+    }
+}
+
+/// The `PUT` body for CreateBucket: empty for `us-east-1`, otherwise the
+/// XML `CreateBucketConfiguration` naming the region.
+fn create_bucket_body(region: &str) -> String {
+    if region == "us-east-1" {
+        String::new()
+    } else {
+        format!(
+            "<CreateBucketConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">\
+             <LocationConstraint>{region}</LocationConstraint>\
+             </CreateBucketConfiguration>"
+        )
     }
 }
 
@@ -211,5 +229,25 @@ pub fn delete_object(cfg: &Config, bucket: &str, key: &str) -> Result<(), Error>
         Ok(())
     } else {
         Err(s3_error(&resp, &format!("Delete {bucket}/{key}")))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn create_bucket_body_keeps_us_east_1_empty() {
+        assert_eq!(create_bucket_body("us-east-1"), "");
+    }
+
+    #[test]
+    fn create_bucket_body_names_other_regions() {
+        let body = create_bucket_body("us-west-2");
+        assert!(
+            body.contains("<LocationConstraint>us-west-2</LocationConstraint>"),
+            "{body}"
+        );
+        assert!(body.starts_with("<CreateBucketConfiguration"), "{body}");
     }
 }
