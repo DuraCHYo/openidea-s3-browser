@@ -1,11 +1,11 @@
 id = "depishev.s3-browser"
 name = "S3 Browser"
-version = "0.1.0"
+version = "0.1.1"
 description = "Browse S3-compatible storage (MinIO, AWS S3, …): list buckets and objects, create buckets, upload and download objects, delete with confirmation."
 authors = ["depishev"]
 license = "Apache-2.0"
 icon = "icon.svg"
-change-notes = "0.1.0 — first release: buckets, objects, create / upload / download / delete with AWS Signature V4."
+change-notes = "0.1.1 — download text objects into the open project, an \"Open folder\" notification action with OS detection, region in CreateBucket, overwrite confirmation, and single-pass XML entity decoding."
 categories = ["tools"]
 engines.openidea = "^1.21"
 wasm = "dist/plugin.wasm"

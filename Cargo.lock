@@ -50,7 +50,7 @@ dependencies = [
 
 [[package]]
 name = "depishev-openidea-s3-browser"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "hmac",
  "openidea-plugin",
